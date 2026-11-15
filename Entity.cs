@@ -254,6 +254,8 @@ namespace Monocle {
         /// </summary>
         public float Height => collider?.Height ?? 0f;
 
+        public Vector2 Dimensions => new Vector2(collider?.Width ?? 0f, collider?.Height ?? 0f);
+
         /// <summary>
         /// Gets or sets the left edge of this entity's collider bounds.
         /// </summary>

@@ -66,6 +66,8 @@ namespace Monocle {
         }
 
         public override void Render() {
+            RenderTarget2D? mainTarget = Engine.DefaultRenderTarget;
+
             FromBuffer.Resize(Engine.WindowWidth, Engine.WindowHeight);
             ToBuffer.Resize(Engine.WindowWidth, Engine.WindowHeight);
 
@@ -79,8 +81,8 @@ namespace Monocle {
             Engine.Graphics.GraphicsDevice.Clear(Color.Transparent);
             ToScene.Render();
 
-            Engine.DefaultRenderTarget = null;
-            Engine.Graphics.GraphicsDevice.SetRenderTarget(null);
+            Engine.DefaultRenderTarget = mainTarget;
+            Engine.Graphics.GraphicsDevice.SetRenderTarget(mainTarget);
             Engine.Graphics.GraphicsDevice.Clear(Engine.ClearColor);
         }
 

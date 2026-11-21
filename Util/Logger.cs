@@ -36,7 +36,7 @@ namespace Monocle {
 #endif
         }
 
-        public static void Log(params object[] obj) {
+        public static void Log(params object?[] obj) {
             Debug(string.Join("; ", obj.Select(o => o?.ToString() ?? "<null>")));
         }
 
